@@ -1,0 +1,922 @@
+{
+  "model_name": "Multiple Linear Regression (Numerical Scaled + ZIP Code One-Hot Encoded)",
+  "algorithm": "sklearn.linear_model.LinearRegression",
+  "test_size": 0.2,
+  "random_state": 42,
+  "train_rows": 13287,
+  "test_rows": 3322,
+  "intercept": 549288.48,
+  "numerical_features": [
+    "bedrooms",
+    "bathrooms",
+    "sqft_living",
+    "sqft_lot",
+    "floors",
+    "waterfront",
+    "view",
+    "condition",
+    "grade",
+    "sqft_basement",
+    "yr_built",
+    "was_renovated",
+    "lat",
+    "long",
+    "sqft_living15",
+    "sqft_lot15"
+  ],
+  "categorical_features": [
+    "zipcode"
+  ],
+  "total_encoded_features": 86,
+  "cleaning_report": {
+    "initial_rows": 16613,
+    "initial_missing_values": 0,
+    "duplicates_removed": 3,
+    "invalid_price_rows_removed": 0,
+    "extreme_bedroom_outliers_removed": 1,
+    "final_rows": 16609,
+    "remaining_missing_values": 0
+  },
+  "dataset_summary": {
+    "name": "King County House Sales Dataset",
+    "price_min": 75000.0,
+    "price_median": 447000.0,
+    "price_mean": 533522.05,
+    "price_max": 7700000.0,
+    "sqft_living_min": 370,
+    "sqft_living_median": 1900,
+    "sqft_living_max": 13540,
+    "unique_zipcodes": 70,
+    "yr_built_min": 1900,
+    "yr_built_max": 2015
+  },
+  "train_metrics": {
+    "mae": 95051.86,
+    "mse": 25949118774.33,
+    "rmse": 161087.3,
+    "r2": 0.8048
+  },
+  "test_metrics": {
+    "mae": 98101.28,
+    "mse": 27303176556.73,
+    "rmse": 165236.73,
+    "r2": 0.8048
+  },
+  "model_comparisons": [
+    {
+      "name": "Simple LR\n(Area Only)",
+      "label": "Simple LR (Area Only)",
+      "train_mae": 171805.85,
+      "train_mse": 67613246800.17,
+      "train_rmse": 260025.47,
+      "train_r2": 0.4915,
+      "test_mae": 175363.38,
+      "test_mse": 71319474836.53,
+      "test_rmse": 267057.06,
+      "test_r2": 0.4901
+    },
+    {
+      "name": "Multiple LR\n(Numerical Only)",
+      "label": "Multiple LR (Numerical Only)",
+      "train_mae": 125219.56,
+      "train_mse": 41010240031.72,
+      "train_rmse": 202509.85,
+      "train_r2": 0.6916,
+      "test_mae": 125049.43,
+      "test_mse": 40001921889.97,
+      "test_rmse": 200004.8,
+      "test_r2": 0.714
+    },
+    {
+      "name": "Full LR\n(Num + ZIP OHE)",
+      "label": "Full LR (Num + ZIP OHE)",
+      "train_mae": 95051.86,
+      "train_mse": 25949118774.33,
+      "train_rmse": 161087.3,
+      "train_r2": 0.8048,
+      "test_mae": 98101.28,
+      "test_mse": 27303176556.73,
+      "test_rmse": 165236.73,
+      "test_r2": 0.8048
+    }
+  ],
+  "sample_predictions": [
+    {
+      "actual_price": 307000.0,
+      "predicted_price": 267896.85,
+      "error": -39103.15,
+      "abs_error": 39103.15,
+      "pct_error": 12.74,
+      "sqft_living": 2390,
+      "bedrooms": 4,
+      "bathrooms": 2.0,
+      "zipcode": "98023"
+    },
+    {
+      "actual_price": 645000.0,
+      "predicted_price": 538088.81,
+      "error": -106911.19,
+      "abs_error": 106911.19,
+      "pct_error": 16.58,
+      "sqft_living": 2270,
+      "bedrooms": 3,
+      "bathrooms": 1.75,
+      "zipcode": "98177"
+    },
+    {
+      "actual_price": 699000.0,
+      "predicted_price": 628123.08,
+      "error": -70876.92,
+      "abs_error": 70876.92,
+      "pct_error": 10.14,
+      "sqft_living": 2010,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "zipcode": "98118"
+    },
+    {
+      "actual_price": 635000.0,
+      "predicted_price": 738234.8,
+      "error": 103234.8,
+      "abs_error": 103234.8,
+      "pct_error": 16.26,
+      "sqft_living": 3350,
+      "bedrooms": 3,
+      "bathrooms": 2.5,
+      "zipcode": "98034"
+    },
+    {
+      "actual_price": 315000.0,
+      "predicted_price": 252557.2,
+      "error": -62442.8,
+      "abs_error": 62442.8,
+      "pct_error": 19.82,
+      "sqft_living": 1790,
+      "bedrooms": 3,
+      "bathrooms": 2.5,
+      "zipcode": "98038"
+    },
+    {
+      "actual_price": 412250.0,
+      "predicted_price": 419953.72,
+      "error": 7703.72,
+      "abs_error": 7703.72,
+      "pct_error": 1.87,
+      "sqft_living": 1300,
+      "bedrooms": 2,
+      "bathrooms": 2.0,
+      "zipcode": "98053"
+    },
+    {
+      "actual_price": 582500.0,
+      "predicted_price": 564825.87,
+      "error": -17674.13,
+      "abs_error": 17674.13,
+      "pct_error": 3.03,
+      "sqft_living": 1159,
+      "bedrooms": 2,
+      "bathrooms": 1.5,
+      "zipcode": "98199"
+    },
+    {
+      "actual_price": 1175000.0,
+      "predicted_price": 1481844.53,
+      "error": 306844.53,
+      "abs_error": 306844.53,
+      "pct_error": 26.11,
+      "sqft_living": 1970,
+      "bedrooms": 3,
+      "bathrooms": 2.5,
+      "zipcode": "98136"
+    },
+    {
+      "actual_price": 989000.0,
+      "predicted_price": 1206155.82,
+      "error": 217155.82,
+      "abs_error": 217155.82,
+      "pct_error": 21.96,
+      "sqft_living": 3830,
+      "bedrooms": 6,
+      "bathrooms": 4.5,
+      "zipcode": "98119"
+    },
+    {
+      "actual_price": 699950.0,
+      "predicted_price": 871576.83,
+      "error": 171626.83,
+      "abs_error": 171626.83,
+      "pct_error": 24.52,
+      "sqft_living": 3370,
+      "bedrooms": 3,
+      "bathrooms": 2.5,
+      "zipcode": "98075"
+    },
+    {
+      "actual_price": 286285.0,
+      "predicted_price": 243297.83,
+      "error": -42987.17,
+      "abs_error": 42987.17,
+      "pct_error": 15.02,
+      "sqft_living": 1980,
+      "bedrooms": 4,
+      "bathrooms": 2.25,
+      "zipcode": "98002"
+    },
+    {
+      "actual_price": 439900.0,
+      "predicted_price": 729303.72,
+      "error": 289403.72,
+      "abs_error": 289403.72,
+      "pct_error": 65.79,
+      "sqft_living": 3390,
+      "bedrooms": 5,
+      "bathrooms": 3.5,
+      "zipcode": "98056"
+    },
+    {
+      "actual_price": 570000.0,
+      "predicted_price": 575572.54,
+      "error": 5572.54,
+      "abs_error": 5572.54,
+      "pct_error": 0.98,
+      "sqft_living": 1860,
+      "bedrooms": 4,
+      "bathrooms": 1.75,
+      "zipcode": "98008"
+    },
+    {
+      "actual_price": 975000.0,
+      "predicted_price": 917820.23,
+      "error": -57179.77,
+      "abs_error": 57179.77,
+      "pct_error": 5.86,
+      "sqft_living": 3020,
+      "bedrooms": 5,
+      "bathrooms": 2.5,
+      "zipcode": "98006"
+    },
+    {
+      "actual_price": 347000.0,
+      "predicted_price": 388459.25,
+      "error": 41459.25,
+      "abs_error": 41459.25,
+      "pct_error": 11.95,
+      "sqft_living": 2670,
+      "bedrooms": 4,
+      "bathrooms": 1.5,
+      "zipcode": "98092"
+    }
+  ],
+  "numeric_coefficients_standardized": {
+    "bedrooms": -27788.78,
+    "bathrooms": 19030.91,
+    "sqft_living": 191260.49,
+    "sqft_lot": 9913.77,
+    "floors": -24637.12,
+    "waterfront": 53658.22,
+    "view": 42311.93,
+    "condition": 15743.15,
+    "grade": 64651.66,
+    "sqft_basement": -36092.26,
+    "yr_built": -26582.29,
+    "was_renovated": 7635.37,
+    "lat": 19812.05,
+    "long": -9101.34,
+    "sqft_living15": 9262.05,
+    "sqft_lot15": -4095.86
+  },
+  "zipcode_coefficients": {
+    "98001": -165486.66,
+    "98002": -144270.48,
+    "98003": -187914.01,
+    "98004": 563074.35,
+    "98005": 97598.17,
+    "98006": 65053.51,
+    "98007": 39823.21,
+    "98008": 29922.89,
+    "98010": -87872.51,
+    "98011": -96526.3,
+    "98014": -85284.85,
+    "98019": -110404.54,
+    "98022": -156481.09,
+    "98023": -204099.5,
+    "98024": -37077.53,
+    "98027": -25636.27,
+    "98028": -106889.02,
+    "98029": 21322.29,
+    "98030": -156937.72,
+    "98031": -161490.06,
+    "98032": -179072.59,
+    "98033": 141290.33,
+    "98034": -22672.02,
+    "98038": -120234.47,
+    "98039": 1150661.57,
+    "98040": 307015.51,
+    "98042": -160378.38,
+    "98045": -48422.9,
+    "98052": 21781.82,
+    "98053": -10191.08,
+    "98055": -136531.41,
+    "98056": -89963.27,
+    "98058": -148450.98,
+    "98059": -100795.73,
+    "98065": -75933.12,
+    "98070": -222512.15,
+    "98072": -73851.15,
+    "98074": -24974.84,
+    "98075": -30336.56,
+    "98077": -92496.79,
+    "98092": -182842.31,
+    "98102": 323891.0,
+    "98103": 105001.17,
+    "98105": 242494.15,
+    "98106": -55411.7,
+    "98107": 109947.87,
+    "98108": -74890.8,
+    "98109": 279676.14,
+    "98112": 409280.8,
+    "98115": 100557.5,
+    "98116": 78020.72,
+    "98117": 89636.27,
+    "98118": -34615.66,
+    "98119": 265019.7,
+    "98122": 109326.9,
+    "98125": -29191.76,
+    "98126": -9606.12,
+    "98133": -66508.18,
+    "98136": 26991.55,
+    "98144": 55624.44,
+    "98146": -87650.99,
+    "98148": -120942.15,
+    "98155": -93527.43,
+    "98166": -142504.6,
+    "98168": -114305.13,
+    "98177": -39789.2,
+    "98178": -147634.13,
+    "98188": -148423.9,
+    "98198": -177804.71,
+    "98199": 155824.87
+  },
+  "zipcode_stats": {
+    "98001": {
+      "lat": 47.3195,
+      "long": -122.273,
+      "sqft_living15": 1650,
+      "sqft_lot15": 9563,
+      "median_price": 253000.0,
+      "count": 266
+    },
+    "98002": {
+      "lat": 47.3046,
+      "long": -122.215,
+      "sqft_living15": 1370,
+      "sqft_lot15": 7556,
+      "median_price": 224000.0,
+      "count": 145
+    },
+    "98003": {
+      "lat": 47.3285,
+      "long": -122.308,
+      "sqft_living15": 1774,
+      "sqft_lot15": 8567,
+      "median_price": 265000.0,
+      "count": 230
+    },
+    "98004": {
+      "lat": 47.6217,
+      "long": -122.205,
+      "sqft_living15": 2620,
+      "sqft_lot15": 11775,
+      "median_price": 1088000.0,
+      "count": 245
+    },
+    "98005": {
+      "lat": 47.6034,
+      "long": -122.169,
+      "sqft_living15": 2430,
+      "sqft_lot15": 11553,
+      "median_price": 772650.0,
+      "count": 151
+    },
+    "98006": {
+      "lat": 47.559,
+      "long": -122.147,
+      "sqft_living15": 2645,
+      "sqft_lot15": 10250,
+      "median_price": 750652.5,
+      "count": 400
+    },
+    "98007": {
+      "lat": 47.6079,
+      "long": -122.1425,
+      "sqft_living15": 2090,
+      "sqft_lot15": 8774,
+      "median_price": 560500.0,
+      "count": 112
+    },
+    "98008": {
+      "lat": 47.616,
+      "long": -122.117,
+      "sqft_living15": 1920,
+      "sqft_lot15": 8500,
+      "median_price": 545000.0,
+      "count": 241
+    },
+    "98010": {
+      "lat": 47.3375,
+      "long": -122.003,
+      "sqft_living15": 1890,
+      "sqft_lot15": 19998,
+      "median_price": 407450.0,
+      "count": 81
+    },
+    "98011": {
+      "lat": 47.7557,
+      "long": -122.202,
+      "sqft_living15": 2080,
+      "sqft_lot15": 8862,
+      "median_price": 458000.0,
+      "count": 149
+    },
+    "98014": {
+      "lat": 47.6624,
+      "long": -121.911,
+      "sqft_living15": 1860,
+      "sqft_lot15": 21886,
+      "median_price": 415000.0,
+      "count": 97
+    },
+    "98019": {
+      "lat": 47.7357,
+      "long": -121.968,
+      "sqft_living15": 1970,
+      "sqft_lot15": 10146,
+      "median_price": 392500.0,
+      "count": 140
+    },
+    "98022": {
+      "lat": 47.2066,
+      "long": -121.999,
+      "sqft_living15": 1680,
+      "sqft_lot15": 9282,
+      "median_price": 280008.5,
+      "count": 182
+    },
+    "98023": {
+      "lat": 47.3087,
+      "long": -122.365,
+      "sqft_living15": 1930,
+      "sqft_lot15": 8400,
+      "median_price": 266750.0,
+      "count": 408
+    },
+    "98024": {
+      "lat": 47.5629,
+      "long": -121.901,
+      "sqft_living15": 1930,
+      "sqft_lot15": 37638,
+      "median_price": 439900.0,
+      "count": 61
+    },
+    "98027": {
+      "lat": 47.5289,
+      "long": -122.047,
+      "sqft_living15": 2435,
+      "sqft_lot15": 12210,
+      "median_price": 575000.0,
+      "count": 250
+    },
+    "98028": {
+      "lat": 47.7525,
+      "long": -122.245,
+      "sqft_living15": 2040,
+      "sqft_lot15": 10180,
+      "median_price": 434000.0,
+      "count": 221
+    },
+    "98029": {
+      "lat": 47.5627,
+      "long": -122.002,
+      "sqft_living15": 2125,
+      "sqft_lot15": 5130,
+      "median_price": 564275.0,
+      "count": 240
+    },
+    "98030": {
+      "lat": 47.3713,
+      "long": -122.1845,
+      "sqft_living15": 1780,
+      "sqft_lot15": 7520,
+      "median_price": 274450.0,
+      "count": 190
+    },
+    "98031": {
+      "lat": 47.4042,
+      "long": -122.187,
+      "sqft_living15": 1835,
+      "sqft_lot15": 7763,
+      "median_price": 284500.0,
+      "count": 222
+    },
+    "98032": {
+      "lat": 47.3739,
+      "long": -122.284,
+      "sqft_living15": 1720,
+      "sqft_lot15": 8085,
+      "median_price": 250000.0,
+      "count": 101
+    },
+    "98033": {
+      "lat": 47.683,
+      "long": -122.188,
+      "sqft_living15": 2070,
+      "sqft_lot15": 8960,
+      "median_price": 658000.0,
+      "count": 321
+    },
+    "98034": {
+      "lat": 47.7225,
+      "long": -122.211,
+      "sqft_living15": 1790,
+      "sqft_lot15": 7824,
+      "median_price": 440500.0,
+      "count": 438
+    },
+    "98038": {
+      "lat": 47.3655,
+      "long": -122.033,
+      "sqft_living15": 2000,
+      "sqft_lot15": 7170,
+      "median_price": 336060.0,
+      "count": 456
+    },
+    "98039": {
+      "lat": 47.6289,
+      "long": -122.234,
+      "sqft_living15": 3160,
+      "sqft_lot15": 16054,
+      "median_price": 1762000.0,
+      "count": 35
+    },
+    "98040": {
+      "lat": 47.5611,
+      "long": -122.225,
+      "sqft_living15": 2885,
+      "sqft_lot15": 11713,
+      "median_price": 990000.0,
+      "count": 234
+    },
+    "98042": {
+      "lat": 47.3667,
+      "long": -122.115,
+      "sqft_living15": 1920,
+      "sqft_lot15": 8396,
+      "median_price": 289000.0,
+      "count": 418
+    },
+    "98045": {
+      "lat": 47.4755,
+      "long": -121.768,
+      "sqft_living15": 1570,
+      "sqft_lot15": 11842,
+      "median_price": 370000.0,
+      "count": 165
+    },
+    "98052": {
+      "lat": 47.6801,
+      "long": -122.117,
+      "sqft_living15": 2180,
+      "sqft_lot15": 8750,
+      "median_price": 599000.0,
+      "count": 457
+    },
+    "98053": {
+      "lat": 47.6802,
+      "long": -122.026,
+      "sqft_living15": 2330,
+      "sqft_lot15": 9990,
+      "median_price": 633100.0,
+      "count": 295
+    },
+    "98055": {
+      "lat": 47.459,
+      "long": -122.202,
+      "sqft_living15": 1680,
+      "sqft_lot15": 7500,
+      "median_price": 294000.0,
+      "count": 211
+    },
+    "98056": {
+      "lat": 47.5093,
+      "long": -122.182,
+      "sqft_living15": 1785,
+      "sqft_lot15": 7738,
+      "median_price": 355000.0,
+      "count": 306
+    },
+    "98058": {
+      "lat": 47.4476,
+      "long": -122.151,
+      "sqft_living15": 1915,
+      "sqft_lot15": 8353,
+      "median_price": 332500.0,
+      "count": 390
+    },
+    "98059": {
+      "lat": 47.4887,
+      "long": -122.145,
+      "sqft_living15": 2060,
+      "sqft_lot15": 10050,
+      "median_price": 405000.0,
+      "count": 315
+    },
+    "98065": {
+      "lat": 47.5344,
+      "long": -121.868,
+      "sqft_living15": 2400,
+      "sqft_lot15": 6180,
+      "median_price": 479500.0,
+      "count": 181
+    },
+    "98070": {
+      "lat": 47.4143,
+      "long": -122.462,
+      "sqft_living15": 1755,
+      "sqft_lot15": 42852,
+      "median_price": 449000.0,
+      "count": 98
+    },
+    "98072": {
+      "lat": 47.7484,
+      "long": -122.132,
+      "sqft_living15": 2300,
+      "sqft_lot15": 15200,
+      "median_price": 502000.0,
+      "count": 231
+    },
+    "98074": {
+      "lat": 47.6258,
+      "long": -122.044,
+      "sqft_living15": 2520,
+      "sqft_lot15": 10200,
+      "median_price": 633000.0,
+      "count": 339
+    },
+    "98075": {
+      "lat": 47.5886,
+      "long": -122.019,
+      "sqft_living15": 2967,
+      "sqft_lot15": 10756,
+      "median_price": 725786.0,
+      "count": 281
+    },
+    "98077": {
+      "lat": 47.7455,
+      "long": -122.07,
+      "sqft_living15": 2820,
+      "sqft_lot15": 36590,
+      "median_price": 655000.0,
+      "count": 165
+    },
+    "98092": {
+      "lat": 47.3105,
+      "long": -122.18,
+      "sqft_living15": 2135,
+      "sqft_lot15": 8346,
+      "median_price": 300249.5,
+      "count": 268
+    },
+    "98102": {
+      "lat": 47.6365,
+      "long": -122.32,
+      "sqft_living15": 1857,
+      "sqft_lot15": 3536,
+      "median_price": 753500.0,
+      "count": 76
+    },
+    "98103": {
+      "lat": 47.6794,
+      "long": -122.345,
+      "sqft_living15": 1520,
+      "sqft_lot15": 4000,
+      "median_price": 569950.0,
+      "count": 411
+    },
+    "98105": {
+      "lat": 47.6668,
+      "long": -122.288,
+      "sqft_living15": 1850,
+      "sqft_lot15": 4280,
+      "median_price": 682000.0,
+      "count": 181
+    },
+    "98106": {
+      "lat": 47.5309,
+      "long": -122.356,
+      "sqft_living15": 1300,
+      "sqft_lot15": 5160,
+      "median_price": 311000.0,
+      "count": 232
+    },
+    "98107": {
+      "lat": 47.6714,
+      "long": -122.372,
+      "sqft_living15": 1500,
+      "sqft_lot15": 4258,
+      "median_price": 525000.0,
+      "count": 172
+    },
+    "98108": {
+      "lat": 47.5498,
+      "long": -122.307,
+      "sqft_living15": 1515,
+      "sqft_lot15": 5452,
+      "median_price": 345750.0,
+      "count": 138
+    },
+    "98109": {
+      "lat": 47.637,
+      "long": -122.352,
+      "sqft_living15": 1850,
+      "sqft_lot15": 3850,
+      "median_price": 740000.0,
+      "count": 79
+    },
+    "98112": {
+      "lat": 47.6299,
+      "long": -122.3,
+      "sqft_living15": 2090,
+      "sqft_lot15": 4562,
+      "median_price": 954000.0,
+      "count": 208
+    },
+    "98115": {
+      "lat": 47.6845,
+      "long": -122.304,
+      "sqft_living15": 1670,
+      "sqft_lot15": 5400,
+      "median_price": 570000.0,
+      "count": 455
+    },
+    "98116": {
+      "lat": 47.5732,
+      "long": -122.392,
+      "sqft_living15": 1640,
+      "sqft_lot15": 5166,
+      "median_price": 575000.0,
+      "count": 245
+    },
+    "98117": {
+      "lat": 47.6859,
+      "long": -122.379,
+      "sqft_living15": 1495,
+      "sqft_lot15": 4800,
+      "median_price": 545000.0,
+      "count": 422
+    },
+    "98118": {
+      "lat": 47.5449,
+      "long": -122.274,
+      "sqft_living15": 1560,
+      "sqft_lot15": 5506,
+      "median_price": 365000.0,
+      "count": 392
+    },
+    "98119": {
+      "lat": 47.6413,
+      "long": -122.368,
+      "sqft_living15": 1780,
+      "sqft_lot15": 3771,
+      "median_price": 750000.0,
+      "count": 137
+    },
+    "98122": {
+      "lat": 47.6102,
+      "long": -122.299,
+      "sqft_living15": 1640,
+      "sqft_lot15": 4000,
+      "median_price": 560000.0,
+      "count": 207
+    },
+    "98125": {
+      "lat": 47.7162,
+      "long": -122.302,
+      "sqft_living15": 1590,
+      "sqft_lot15": 7733,
+      "median_price": 432000.0,
+      "count": 323
+    },
+    "98126": {
+      "lat": 47.5391,
+      "long": -122.376,
+      "sqft_living15": 1365,
+      "sqft_lot15": 5190,
+      "median_price": 395750.0,
+      "count": 272
+    },
+    "98133": {
+      "lat": 47.734,
+      "long": -122.342,
+      "sqft_living15": 1509,
+      "sqft_lot15": 7560,
+      "median_price": 375000.0,
+      "count": 399
+    },
+    "98136": {
+      "lat": 47.5396,
+      "long": -122.388,
+      "sqft_living15": 1655,
+      "sqft_lot15": 6000,
+      "median_price": 501000.0,
+      "count": 186
+    },
+    "98144": {
+      "lat": 47.5873,
+      "long": -122.296,
+      "sqft_living15": 1655,
+      "sqft_lot15": 4000,
+      "median_price": 472250.0,
+      "count": 244
+    },
+    "98146": {
+      "lat": 47.5033,
+      "long": -122.358,
+      "sqft_living15": 1440,
+      "sqft_lot15": 8100,
+      "median_price": 303000.0,
+      "count": 221
+    },
+    "98148": {
+      "lat": 47.4332,
+      "long": -122.3295,
+      "sqft_living15": 1525,
+      "sqft_lot15": 8826,
+      "median_price": 275000.0,
+      "count": 46
+    },
+    "98155": {
+      "lat": 47.7538,
+      "long": -122.305,
+      "sqft_living15": 1600,
+      "sqft_lot15": 8612,
+      "median_price": 375000.0,
+      "count": 379
+    },
+    "98166": {
+      "lat": 47.4554,
+      "long": -122.348,
+      "sqft_living15": 1870,
+      "sqft_lot15": 10587,
+      "median_price": 396475.0,
+      "count": 216
+    },
+    "98168": {
+      "lat": 47.4904,
+      "long": -122.313,
+      "sqft_living15": 1440,
+      "sqft_lot15": 9000,
+      "median_price": 235000.0,
+      "count": 216
+    },
+    "98177": {
+      "lat": 47.7542,
+      "long": -122.369,
+      "sqft_living15": 2100,
+      "sqft_lot15": 8300,
+      "median_price": 550000.0,
+      "count": 205
+    },
+    "98178": {
+      "lat": 47.4999,
+      "long": -122.247,
+      "sqft_living15": 1610,
+      "sqft_lot15": 7200,
+      "median_price": 272000.0,
+      "count": 221
+    },
+    "98188": {
+      "lat": 47.4481,
+      "long": -122.282,
+      "sqft_living15": 1560,
+      "sqft_lot15": 9199,
+      "median_price": 255500.0,
+      "count": 117
+    },
+    "98198": {
+      "lat": 47.3929,
+      "long": -122.317,
+      "sqft_living15": 1635,
+      "sqft_lot15": 8149,
+      "median_price": 265000.0,
+      "count": 230
+    },
+    "98199": {
+      "lat": 47.648,
+      "long": -122.399,
+      "sqft_living15": 1820,
+      "sqft_lot15": 5596,
+      "median_price": 700000.0,
+      "count": 243
+    }
+  }
+}
